@@ -1,0 +1,23 @@
+[project]
+name = "pitch"
+version = "0.1.0"
+description = "stock pitch for infosys: dcf model, peer comparison and a slide deck built from the numbers"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy", "pandas", "matplotlib", "openpyxl", "python-pptx",
+    "dcf @ git+https://github.com/arun0786-co/dcf-valuation",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["pitch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
