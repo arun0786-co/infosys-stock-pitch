@@ -246,7 +246,7 @@ def build(a: dict, path):
     rows.append(["Terminal value, share of total"] + [pc(res[k]["tv_share"], 0) for k in ("bear", "base", "bull")])
     rows.append(["Value per share, INR"] + [rs(res[k]["per_share"]) for k in ("bear", "base", "bull")])
     rows.append([f"Against the price of {rs(a['price'])}"] + [f"{res[k]['upside']:+.0%}" for k in ("bear", "base", "bull")])
-    d.table(s, rows, M, 1.6, 7.4, [2.3, 1.5, 2.1, 1.5], size=14, row_h=0.56, highlight={5})
+    d.table(s, rows, M, 1.6, 7.4, [1.9, 1.4, 2.05, 2.05], size=14, row_h=0.56, highlight={5})
     p5, p25, p50, p75, p95 = a["mc_pct"]
     lows = [res["bear"]["per_share"], p25, p5]
     highs = [res["bull"]["per_share"], p75, p95]
