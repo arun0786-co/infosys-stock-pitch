@@ -1,0 +1,96 @@
+[company]
+name = "Infosys Limited"
+ticker = "INFY.NS"
+unit = "INR crore"
+fy_end = 2026-03-31
+
+# oldest to newest. source: yahoo finance annual statements, which are in us dollars for
+# infosys. converted to rupees at the average rate of each year (flows) and the closing
+# rate (balance sheet) by the it-services-deep-dive project.
+[history]
+years = ['2023-03-31', '2024-03-31', '2025-03-31', '2026-03-31']
+revenue = [146221.6, 153664.0, 162990.6, 178035.3]
+ebit = [31031.5, 32062.3, 34598.6, 36264.2]     # pre-tax profit before net interest income and one-offs
+da = [4207.1, 4677.3, 4811.0, 4875.3]
+capex = [2561.2, 2202.1, 2223.7, 2702.6]
+change_nwc = [-6455.2, -5157.5, -591.9, -2287.5]   # cash flow sign, negative = investment
+pretax_income = [33119.0, 35978.0, 37600.2, 39797.0]
+tax = [9169.0, 9743.7, 10864.9, 10510.1]
+net_income = [23934.0, 26217.7, 26701.5, 29260.4]
+interest_expense = [0.0, 0.0, 0.0, 0.0]            # not separated in the source
+cfo = [22906.3, 26060.5, 36788.5, 35672.4]
+dividends_paid = [13625.0, 14710.7, 20427.7, 18838.6]
+buybacks = [11224.3, 0.0, 0.0, 17717.0]
+
+[quarters]   # the five most recent
+ends = ['2025-09-30', '2025-12-31', '2026-03-31', '2026-06-30', '2026-09-30']
+revenue = [44280.7, 45410.8, 46069.0, 48117.0, 49172.3]
+ebit = [9308.0, 8451.6, 10786.0, 10254.0, 10379.2]
+net_income = [7319.1, 6652.7, 8400.3, 7754.4, 7808.3]
+
+[balance]   # at 2026-03-31
+cash = 45243.7    # cash, short-term investments and financial investments
+debt = 9124.2     # lease liabilities
+minority = 509.5
+shares = 404.694  # crore
+
+[market]
+valuation_date = 2026-11-11
+price = 1155.00
+beta_raw = 0.851   # weekly returns against the nifty 50, five years
+dividends = [["2026-06-10", 25.00], ["2026-11-03", 26.00]]   # ex-dates after fy_end
+
+# everything below is a judgment, not reported data
+
+[capital]
+gsec_yield = 0.0712        # india 10-year government bond, 6 nov 2026
+default_spread = 0.0187    # damodaran country risk table, 1 jan 2026
+erp = 0.0708
+cost_of_debt = 0.085
+tax_rate = 0.25
+
+# fy27 is half reported. the first two quarters came to 97,289. if the next two only
+# match the september quarter, the year is 195,634, up 9.9%, with no further growth.
+[scenarios.bear]           # ai deflation: prices fall 3% a year and volume does not make it up
+growth = [0.085, 0.010, 0.010, 0.020, 0.030]
+terminal_growth = 0.035
+ebit_margin = 0.185
+tax_rate = 0.275
+da_pct = 0.029
+capex_pct = 0.016
+nwc_pct = 0.25
+
+[scenarios.base]           # dollar revenue grows 1 to 2% as guided, the rupee slides about 3% a year
+growth = [0.095, 0.045, 0.050, 0.055, 0.055]
+terminal_growth = 0.0475
+ebit_margin = 0.205
+tax_rate = 0.275
+da_pct = 0.029
+capex_pct = 0.015
+nwc_pct = 0.25
+
+[scenarios.bull]           # spending recovers and ai work adds volume
+growth = [0.100, 0.080, 0.085, 0.085, 0.080]
+terminal_growth = 0.0525
+ebit_margin = 0.215
+tax_rate = 0.275
+da_pct = 0.029
+capex_pct = 0.015
+nwc_pct = 0.25
+
+[monte_carlo]              # one standard deviation around the base case
+growth = 0.015
+ebit_margin = 0.0125
+wacc = 0.0075
+terminal_growth = 0.005
+paths = 20000
+seed = 7
+
+# peers for the relative valuation slide, from it-services-deep-dive/output/peers.csv
+# columns: usd growth fy26, operating margin, p/e, ev/ebit, dividend yield, implied growth, 3y cagr
+[peers]
+TCS = [0.002, 0.249, 17.3, 11.9, 0.045, 0.060, 0.058]
+Infosys = [0.046, 0.204, 15.3, 10.8, 0.044, 0.028, 0.068]
+HCLTech = [0.065, 0.171, 20.6, 13.7, 0.043, 0.061, 0.087]
+Wipro = [-0.004, 0.161, 15.7, 11.2, 0.040, 0.002, 0.008]
+"Tech Mahindra" = [0.027, 0.126, 28.7, 18.4, 0.029, 0.186, 0.022]
