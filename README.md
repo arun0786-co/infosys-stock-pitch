@@ -19,13 +19,13 @@ Prices at 11 November 2026.
 | 12-month return with dividends | 23.4% |
 | Bear / bull | 918 (-21%) / 1,591 (+38%) |
 
-- **Low expectations.** The price needs revenue growth of 3.9% a year in rupees for five
-  years. Infosys did 6.8% a year over the last three, and FY27 is tracking 9.9% if the
-  second half only matches the September quarter.
-- **Cash.** Free cash flow was 105% of net income over four years and 91% of net income
-  went back as dividends and buybacks. Free cash flow yield 7.1%, dividend yield 4.4%.
-- **Bounded downside.** The bear case (AI price deflation of about 3% a year with no
-  volume offset, margin down two points) is 918.
+The case rests on three things. Expectations are low: the price needs revenue growth of 3.9%
+a year in rupees for five years, Infosys did 6.8% a year over the last three, and FY27 is
+tracking 9.9% if the second half only matches the September quarter. It throws off cash: free
+cash flow was 105% of net income over four years, 91% of net income went back as dividends
+and buybacks, and the free cash flow yield is 7.1% with a 4.4% dividend yield. And the
+downside is bounded. The bear case (AI price deflation of about 3% a year with no volume
+offset, margin down two points) is 918.
 
 ## The weak point
 
@@ -73,4 +73,4 @@ uv venv && uv pip install -e ".[dev]"
   net interest income and one-offs, about half a point below the reported operating margin.
 - Scenario assumptions are judgment. The first forecast year leans on two reported quarters.
 - Guidance, deal values and deflation estimates come from press coverage, cited in the deck.
-- This is a student pitch, not investment advice.
+- It's a student pitch and isn't investment advice.
